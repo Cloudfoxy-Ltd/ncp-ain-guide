@@ -48,6 +48,7 @@ Be clear about this from the start, because the exam tests real-hardware behavio
 | 11 | NVUE templates and configuration management | 21 | 6.1 | 60 min |
 | 12 | Ansible automation: VLANs and RoCE | 22 | 6.2 | 60 min |
 | 13 | Capstone troubleshooting challenge | All | All | 120 min |
+| FB | [Fabric build](fabric-build.md): the whole Ethernet fabric on one page, from blank switches to EVPN | 2, 4, 7 | 1.2, 2.1, 2.3, 2.4 | 120 min |
 
 
 <figure markdown>
@@ -63,6 +64,10 @@ Be clear about this from the start, because the exam tests real-hardware behavio
     This free lab is part of the hands-on companion to *NCP-AIN Certification Guide* by Vakeesan Thevarajah (Cloudfoxy Ltd). The book explains the theory, design choices and hardware behaviour behind every step.
 
     [Get the book on Leanpub](https://leanpub.com/nvidiancp-aincertificationguide){ .md-button .md-button--primary } [Paperbacks](../book.md){ .md-button } [Free sample](../sample/NCP-AIN_Sample.pdf){ .md-button }
+
+!!! tip "Want the whole build on one page?"
+    The [Fabric build](fabric-build.md) run sheet takes Helix-B from blank switches to a working EVPN fabric in one session, with every command for every switch and server. It gives the same result as Labs 0, 1, 2 and 5 without the break-and-fix exercises. Use it to see the build end to end, to rebuild quickly after a trial simulation expires, or to revise before the exam.
+
 
 ## Conventions
 

@@ -57,6 +57,7 @@ nav:
   - Home: index.md
   - Hands-On Labs:
       - Overview: labs/index.md
+      - Fabric build (one-page run sheet): labs/fabric-build.md
       - Lab 0 — Air and topology: labs/lab00.md
       - Lab 1 — NVUE essentials: labs/lab01.md
       - Lab 2 — eBGP unnumbered underlay: labs/lab02.md

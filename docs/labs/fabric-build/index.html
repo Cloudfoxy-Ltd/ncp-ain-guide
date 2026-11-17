@@ -1,0 +1,2972 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Free hands-on labs on NVIDIA DSX Air, errata and study files for the NCP-AIN Certification Guide by Vakeesan Thevarajah (Cloudfoxy Ltd).">
+      
+      
+        <meta name="author" content="Vakeesan Thevarajah">
+      
+      
+        <link rel="canonical" href="https://cloudfoxy-ltd.github.io/ncp-ain-guide/labs/fabric-build/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../lab00/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Fabric build (one-page run sheet) - NCP-AIN Certification Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fabric-build-helix-b-from-blank-switches-to-evpn" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NCP-AIN Certification Guide" class="md-header__button md-logo" aria-label="NCP-AIN Certification Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NCP-AIN Certification Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fabric build (one-page run sheet)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Cloudfoxy-Ltd/ncp-ain-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Cloudfoxy-Ltd/ncp-ain-guide
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Hands-On Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../book/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  The Book
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://cloudfoxy.co.uk/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Blog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../errata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Errata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../flashcards/" class="md-tabs__link">
+          
+  
+  
+  Study Files
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../license/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Licence
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NCP-AIN Certification Guide" class="md-nav__button md-logo" aria-label="NCP-AIN Certification Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    NCP-AIN Certification Guide
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Cloudfoxy-Ltd/ncp-ain-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Cloudfoxy-Ltd/ncp-ain-guide
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hands-On Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hands-On Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fabric build (one-page run sheet)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fabric build (one-page run sheet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#build-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tenant-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tenant plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The build order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-0-air-simulation-and-first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0 — Air simulation and first login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-1-hostnames-ports-mtu-and-loopbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — Hostnames, ports, MTU and loopbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-2-underlay-ebgp-unnumbered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — Underlay: eBGP unnumbered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-3-evpn-on-the-spines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 — EVPN on the spines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-4-leaves-vteps-tenants-and-anycast-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 — Leaves: VTEPs, tenants and anycast gateways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-5-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 — Servers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-6-prove-the-fabric-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 6 — Prove the fabric end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save the build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-stage-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a stage fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exam-tie-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exam tie-in
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 0 — Air and topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 — NVUE essentials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 — eBGP unnumbered underlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 — Lossless RoCE and Soft-RoCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 — AR, ECMP and telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5 — BGP-EVPN multi-tenancy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6 — Air power skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 7 — Monitoring and troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 8 — InfiniBand with ibsim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 9 — perftest over Soft-RoCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 10 — Kubernetes Network Operator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11 — NVUE templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 12 — Ansible automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 13 — Capstone challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cloudfoxy.co.uk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study Files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../flashcards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flashcards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#build-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tenant-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tenant plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The build order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-0-air-simulation-and-first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0 — Air simulation and first login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-1-hostnames-ports-mtu-and-loopbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — Hostnames, ports, MTU and loopbacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-2-underlay-ebgp-unnumbered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — Underlay: eBGP unnumbered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-3-evpn-on-the-spines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 — EVPN on the spines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-4-leaves-vteps-tenants-and-anycast-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 — Leaves: VTEPs, tenants and anycast gateways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-5-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 — Servers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-6-prove-the-fabric-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 6 — Prove the fabric end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save the build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-stage-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a stage fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exam-tie-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exam tie-in
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fabric-build-helix-b-from-blank-switches-to-evpn">Fabric Build — Helix-B from Blank Switches to EVPN<a class="headerlink" href="#fabric-build-helix-b-from-blank-switches-to-evpn" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Companion to the NCP-AIN Certification Guide</p>
+<p>This free lab is part of the hands-on companion to <em>NCP-AIN Certification Guide</em> by Vakeesan Thevarajah (Cloudfoxy Ltd). The book explains the theory, design choices and hardware behaviour behind every step.</p>
+<p><a class="md-button md-button--primary" href="https://leanpub.com/nvidiancp-aincertificationguide">Get the book on Leanpub</a> <a class="md-button" href="../../book/">Paperbacks</a> <a class="md-button" href="../../sample/NCP-AIN_Sample.pdf">Free sample</a></p>
+</div>
+<p>This page builds the whole Helix-B Ethernet fabric on one page, in the order you would build it on real switches. You start with blank Cumulus VX switches and finish with an eBGP unnumbered underlay, a BGP-EVPN overlay, two isolated tenants and four servers that can reach each other across it.</p>
+<p>Labs 1, 2 and 5 teach the same build one piece at a time, with the reasoning, the alternatives and the break-and-fix exercises. This page is the <strong>run sheet</strong>: every command for every device, in order, with a short check after each stage. Use it when you want to:</p>
+<ul>
+<li>see the whole build end to end before you study the parts,</li>
+<li>rebuild the fabric quickly after a free-trial simulation has expired or been deleted,</li>
+<li>reach the starting point of Labs 7, 9, 10, 12 or 13 without repeating the earlier labs, or</li>
+<li>revise the build from memory before the exam, using this page to check yourself.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Read the walkthrough first</p>
+<p>The blog post <a href="https://cloudfoxy.co.uk/blog/ai-fabric-build/">Build an AI fabric from blank switches to EVPN</a> explains every stage of this build with animated diagrams: how an unnumbered session comes up, why there are two paths between leaves, how the spines relay EVPN routes, and what each proof test shows.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Exam focus</p>
+<p>The NCP-AIN exam now includes a hands-on lab. Being able to build this fabric from a blank switch, without looking anything up, is good preparation for it. Try Stage 4 from memory once you have done it with the page.</p>
+</div>
+<h2 id="build-at-a-glance">Build at a glance<a class="headerlink" href="#build-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What you build</td>
+<td>2 spines, 4 rail leaves, 4 GPU servers: eBGP unnumbered underlay, BGP-EVPN overlay with symmetric IRB, tenants AURORA and BOREALIS</td>
+</tr>
+<tr>
+<td>Book chapters</td>
+<td>Chapter 2 (rail-optimised leaf–spine), Chapter 4 (Cumulus Linux, NVUE, BGP unnumbered), Chapter 7 (multi-tenancy with BGP-EVPN)</td>
+</tr>
+<tr>
+<td>Exam objectives</td>
+<td>2.1 Configure Spectrum-X switches · 2.3 Multi-tenant BGP-EVPN · 1.2 Rail-optimised topologies · 2.4 NVIDIA Air</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>About 2 hours the first time; under an hour once you know it</td>
+</tr>
+<tr>
+<td>Air resources used</td>
+<td>Simulation <code>helix-b-air</code>: hxb-spine01–02, hxb-leaf-r1–r4, hxb-gpu01–04 and oob-mgmt-server. hxa-ibsim is not used and can stay idle.</td>
+</tr>
+<tr>
+<td>Same result as</td>
+<td>Lab 0 + Lab 1 Task 5 + Lab 2 + Lab 5 (without the break-and-fix exercises)</td>
+</tr>
+<tr>
+<td>Not included</td>
+<td>Lossless RoCE QoS (Lab 3), adaptive routing and telemetry (Lab 4). You can add both on top afterwards; see <a href="#where-to-go-next">Where to go next</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-design">The design<a class="headerlink" href="#the-design" title="Permanent link">&para;</a></h2>
+<p>Before you type anything, know what you are building and why. Every value on this page comes from the tables in this section.</p>
+<figure>
+<p><img alt="Figure L2.1: Helix-B underlay in Air" loading="lazy" src="../img/fig-L2_1.png" /></p>
+<figcaption><strong>The Helix-B underlay.</strong> Each leaf connects swp31 to hxb-spine01 and swp32 to hxb-spine02. Every leaf has its own ASN and both spines share AS 65100. Every fabric link is an eBGP unnumbered session, and each switch advertises only its loopback.</figcaption>
+</figure>
+<h3 id="design-decisions">Design decisions<a class="headerlink" href="#design-decisions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice in Helix-B</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topology</td>
+<td>Two-tier leaf–spine, every leaf to every spine</td>
+<td>Any two leaves are two hops apart, and each spine adds one more equal-cost path</td>
+</tr>
+<tr>
+<td>Underlay protocol</td>
+<td>eBGP, one private ASN per leaf, one shared ASN for the spines</td>
+<td>The shared spine ASN makes BGP's own loop prevention block leaf-to-spine-to-leaf "valley" paths, with no extra policy</td>
+</tr>
+<tr>
+<td>Fabric link addressing</td>
+<td><strong>Unnumbered</strong>: no IPv4 on the links, BGP peers over IPv6 link-local</td>
+<td>No /31 plan to maintain, and every leaf's BGP configuration is identical except for three values</td>
+</tr>
+<tr>
+<td>What the underlay carries</td>
+<td>Only the /32 loopbacks</td>
+<td>The loopbacks become the VXLAN tunnel endpoints (VTEPs), so that is all the underlay has to reach</td>
+</tr>
+<tr>
+<td>MTU</td>
+<td>9216 on fabric and server ports, 9000 on the hosts</td>
+<td>Leaves room for about 50 bytes of VXLAN overhead on top of a 9000-byte tenant frame</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>BGP-EVPN over the same eBGP sessions, VXLAN data plane</td>
+<td>One control plane for underlay and overlay; the spines only relay EVPN routes</td>
+</tr>
+<tr>
+<td>Routing between subnets</td>
+<td><strong>Symmetric IRB</strong> with a distributed anycast gateway</td>
+<td>Each leaf only needs its local VLANs plus one L3 VNI per tenant, and every host's gateway is its own leaf</td>
+</tr>
+<tr>
+<td>Tenant isolation</td>
+<td>One VRF and L3 VNI per tenant, separated by route targets</td>
+<td>A tenant's VRF never imports another tenant's routes, even on the same switch</td>
+</tr>
+<tr>
+<td>Server attachment</td>
+<td><strong>Rail-aligned</strong>: one NIC on an odd rail leaf, one on an even rail leaf</td>
+<td>This is how GPU servers are cabled in an AI factory. There is no MLAG or server bond: each NIC is its own path</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Field note</p>
+<p>If you have built an enterprise EVPN fabric before, the missing piece here is <strong>MLAG</strong>. Enterprise servers usually bond two NICs to a leaf pair. GPU servers in an AI fabric use one NIC per rail instead, each on a different leaf, so the leaves are independent and there is no peer link to configure. The book's Chapter 2 explains why.</p>
+</div>
+<h3 id="switch-plan">Switch plan<a class="headerlink" href="#switch-plan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>ASN</th>
+<th>Loopback and router ID</th>
+<th>Fabric ports</th>
+<th>Server ports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxb-spine01</td>
+<td>65100</td>
+<td>10.255.0.1/32</td>
+<td>swp1–swp4 → leaf-r1…r4 swp31</td>
+<td>–</td>
+</tr>
+<tr>
+<td>hxb-spine02</td>
+<td>65100</td>
+<td>10.255.0.2/32</td>
+<td>swp1–swp4 → leaf-r1…r4 swp32</td>
+<td>–</td>
+</tr>
+<tr>
+<td>hxb-leaf-r1</td>
+<td>65101</td>
+<td>10.255.0.11/32</td>
+<td>swp31 → spine01 swp1, swp32 → spine02 swp1</td>
+<td>swp1 → hxb-gpu01 eth1, swp2 → hxb-gpu03 eth1</td>
+</tr>
+<tr>
+<td>hxb-leaf-r2</td>
+<td>65102</td>
+<td>10.255.0.12/32</td>
+<td>swp31 → spine01 swp2, swp32 → spine02 swp2</td>
+<td>swp1 → hxb-gpu01 eth2, swp2 → hxb-gpu03 eth2</td>
+</tr>
+<tr>
+<td>hxb-leaf-r3</td>
+<td>65103</td>
+<td>10.255.0.13/32</td>
+<td>swp31 → spine01 swp3, swp32 → spine02 swp3</td>
+<td>swp1 → hxb-gpu02 eth1, swp2 → hxb-gpu04 eth1</td>
+</tr>
+<tr>
+<td>hxb-leaf-r4</td>
+<td>65104</td>
+<td>10.255.0.14/32</td>
+<td>swp31 → spine01 swp4, swp32 → spine02 swp4</td>
+<td>swp1 → hxb-gpu02 eth2, swp2 → hxb-gpu04 eth2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tenant-plan">Tenant plan<a class="headerlink" href="#tenant-plan" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Figure 5.1: Tenant plan on helix-b-air" loading="lazy" src="../img/fig-5_1.png" /></p>
+<figcaption><strong>The tenant plan.</strong> Each server has one NIC on an odd rail (VLAN 110 or 210) and one on an even rail (VLAN 111 or 211). AURORA and BOREALIS share every leaf and spine but live in separate VRFs with separate L3 VNIs.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Tenant</th>
+<th>VRF / L3 VNI</th>
+<th>VLAN / L2 VNI</th>
+<th>Subnet</th>
+<th>Anycast gateway</th>
+<th>Leaves</th>
+<th>Leaf port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AURORA</td>
+<td>AURORA / 104001</td>
+<td>110 / 10110</td>
+<td>172.16.10.0/24</td>
+<td>172.16.10.1</td>
+<td>r1, r3</td>
+<td>swp1</td>
+</tr>
+<tr>
+<td>AURORA</td>
+<td>AURORA / 104001</td>
+<td>111 / 10111</td>
+<td>172.16.11.0/24</td>
+<td>172.16.11.1</td>
+<td>r2, r4</td>
+<td>swp1</td>
+</tr>
+<tr>
+<td>BOREALIS</td>
+<td>BOREALIS / 104002</td>
+<td>210 / 10210</td>
+<td>172.17.10.0/24</td>
+<td>172.17.10.1</td>
+<td>r1, r3</td>
+<td>swp2</td>
+</tr>
+<tr>
+<td>BOREALIS</td>
+<td>BOREALIS / 104002</td>
+<td>211 / 10211</td>
+<td>172.17.11.0/24</td>
+<td>172.17.11.1</td>
+<td>r2, r4</td>
+<td>swp2</td>
+</tr>
+</tbody>
+</table>
+<p>Each leaf's SVI also has a <strong>unique</strong> address that ends in the leaf's loopback octet (<code>.11</code> on leaf-r1 up to <code>.14</code> on leaf-r4). The anycast gateway MAC is <code>00:00:5e:00:01:01</code> on every leaf.</p>
+<h3 id="server-plan">Server plan<a class="headerlink" href="#server-plan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Tenant</th>
+<th>eth1 (odd rail)</th>
+<th>eth2 (even rail)</th>
+<th>Tenant supernet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hxb-gpu01</td>
+<td>AURORA</td>
+<td>172.16.10.101/24 on leaf-r1</td>
+<td>172.16.11.101/24 on leaf-r2</td>
+<td>172.16.0.0/16</td>
+</tr>
+<tr>
+<td>hxb-gpu02</td>
+<td>AURORA</td>
+<td>172.16.10.102/24 on leaf-r3</td>
+<td>172.16.11.102/24 on leaf-r4</td>
+<td>172.16.0.0/16</td>
+</tr>
+<tr>
+<td>hxb-gpu03</td>
+<td>BOREALIS</td>
+<td>172.17.10.103/24 on leaf-r1</td>
+<td>172.17.11.103/24 on leaf-r2</td>
+<td>172.17.0.0/16</td>
+</tr>
+<tr>
+<td>hxb-gpu04</td>
+<td>BOREALIS</td>
+<td>172.17.10.104/24 on leaf-r3</td>
+<td>172.17.11.104/24 on leaf-r4</td>
+<td>172.17.0.0/16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-build-order">The build order<a class="headerlink" href="#the-build-order" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What you configure</th>
+<th>Where</th>
+<th>Check before moving on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Air simulation, logins, SSH keys</td>
+<td>Air console, oob-mgmt-server</td>
+<td>You reach every node by name</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Hostnames, port descriptions, MTU 9216, loopbacks</td>
+<td>All 6 switches</td>
+<td>LLDP matches the plan</td>
+</tr>
+<tr>
+<td>2</td>
+<td>eBGP unnumbered underlay</td>
+<td>All 6 switches</td>
+<td>8 sessions up, two paths between leaves</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EVPN route relay</td>
+<td>Both spines</td>
+<td>Address family enabled</td>
+</tr>
+<tr>
+<td>4</td>
+<td>VTEPs, tenant VRFs, VNIs, anycast gateways, access ports</td>
+<td>All 4 leaves</td>
+<td>VNIs present, EVPN sessions up</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Server addressing and per-NIC routing</td>
+<td>All 4 servers</td>
+<td>Each server reaches both gateways</td>
+</tr>
+<tr>
+<td>6</td>
+<td>End-to-end proof</td>
+<td>Servers and leaves</td>
+<td>Bridged, routed and isolated, as designed</td>
+</tr>
+</tbody>
+</table>
+<p>Each stage builds on the one before. Do not start a stage until the previous stage's check passes: a missing loopback route in Stage 2 shows up as a confusing EVPN fault in Stage 6.</p>
+<div class="admonition note">
+<p class="admonition-title">Version note</p>
+<p>The commands were checked against Cumulus Linux 5.16 (Cumulus VX 5.16.1) and Ubuntu 24.04. From Cumulus Linux 5.15, SVI addressing lives under an <code>ipv4</code> object (<code>nv set interface vlan110 ipv4 address …</code>). Earlier 5.x releases use <code>ip</code> instead, as the book's Chapter 7 shows. If NVUE rejects a command on your release, press <strong>Tab</strong> after the last word it accepts to see what it expects.</p>
+</div>
+<h2 id="stage-0-air-simulation-and-first-login">Stage 0 — Air simulation and first login<a class="headerlink" href="#stage-0-air-simulation-and-first-login" title="Permanent link">&para;</a></h2>
+<p>If your <code>helix-b-air</code> simulation is already running and you can log in to every switch, skip to Stage 1. Lab 0 covers each of these steps in detail.</p>
+<ol>
+<li>Sign in to <a href="https://dsx-air.nvidia.com">NVIDIA DSX Air</a> and make sure the free trial is active (Lab 0, Task 1).</li>
+<li>Download <a href="../../lab-files/helix-b-air.json"><code>helix-b-air.json</code></a> (also printed in Appendix A).</li>
+<li>In Air, open <strong>Simulations</strong> → <strong>Create Simulation</strong>. Name it <code>helix-b-air</code>, choose <strong>JSON</strong>, upload the file, leave <strong>Apply ZTP Template</strong> unticked, and click <strong>Create</strong>.</li>
+<li>Click <strong>Start</strong> and wait for the simulation to reach <strong>Active</strong> (5–15 minutes).</li>
+<li>Open the <strong>oob-mgmt-server</strong> console and log in as <code>ubuntu</code> (Air's Ubuntu images commonly use the password <code>nvidia</code>).</li>
+<li>
+<p>Log in to each switch once to change its password. The default is <code>cumulus</code>, and this guide uses <code>CumulusLinux!</code> everywhere:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ubuntu@oob-mgmt-server:~$ ssh cumulus@hxb-spine01
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cumulus@hxb-spine01's password:            # cumulus
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Current password:                          # cumulus
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>New password:                              # CumulusLinux!
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Retype new password:                       # CumulusLinux!
+</code></pre></div>
+<p>Repeat for hxb-spine02 and hxb-leaf-r1 to hxb-leaf-r4.</p>
+</li>
+<li>
+<p>Set up key-based SSH from the jump host so the rest of the build has no password prompts:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ubuntu@oob-mgmt-server:~$ ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ubuntu@oob-mgmt-server:~$ for h in hxb-spine01 hxb-spine02 hxb-leaf-r1 hxb-leaf-r2 hxb-leaf-r3 hxb-leaf-r4; do ssh-copy-id cumulus@$h; done
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ubuntu@oob-mgmt-server:~$ for h in hxb-gpu01 hxb-gpu02 hxb-gpu03 hxb-gpu04; do ssh-copy-id ubuntu@$h; done
+</code></pre></div>
+</li>
+<li>
+<p>Install an LLDP agent on each server so the leaves can see them in Stage 1:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ubuntu@hxb-gpu01:~$ sudo apt-get update &amp;&amp; sudo apt-get install -y lldpd
+</code></pre></div>
+<p>Repeat on hxb-gpu02, hxb-gpu03 and hxb-gpu04.</p>
+</li>
+</ol>
+<p><strong>Check</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ssh cumulus@hxb-leaf-r1</code> from the oob-mgmt-server logs in without a password prompt.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> All six switch passwords are changed.</li>
+</ul>
+<h2 id="stage-1-hostnames-ports-mtu-and-loopbacks">Stage 1 — Hostnames, ports, MTU and loopbacks<a class="headerlink" href="#stage-1-hostnames-ports-mtu-and-loopbacks" title="Permanent link">&para;</a></h2>
+<p>Every switch gets its name in NVUE, a description on every cabled port, MTU 9216, and its loopback. Paste each block into the matching switch. The workflow is always the same: <code>nv set</code> stages changes, <code>nv config diff</code> shows them, and <code>nv config apply -y</code> makes them live (and, with auto-save on by default, saves them to startup).</p>
+<p><strong>hxb-spine01</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cumulus@hxb-spine01:mgmt:~$ nv set system hostname hxb-spine01
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp1 description to-hxb-leaf-r1-swp31
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp2 description to-hxb-leaf-r2-swp31
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp3 description to-hxb-leaf-r3-swp31
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp4 description to-hxb-leaf-r4-swp31
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp1-4 link state up
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface swp1-4 link mtu 9216
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>cumulus@hxb-spine01:mgmt:~$ nv set interface lo ip address 10.255.0.1/32
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>cumulus@hxb-spine01:mgmt:~$ nv config diff
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>cumulus@hxb-spine01:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-spine02</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cumulus@hxb-spine02:mgmt:~$ nv set system hostname hxb-spine02
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp1 description to-hxb-leaf-r1-swp32
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp2 description to-hxb-leaf-r2-swp32
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp3 description to-hxb-leaf-r3-swp32
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp4 description to-hxb-leaf-r4-swp32
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp1-4 link state up
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface swp1-4 link mtu 9216
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>cumulus@hxb-spine02:mgmt:~$ nv set interface lo ip address 10.255.0.2/32
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>cumulus@hxb-spine02:mgmt:~$ nv config diff
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>cumulus@hxb-spine02:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r1</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set system hostname hxb-leaf-r1
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp31 description to-hxb-spine01-swp1
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp32 description to-hxb-spine02-swp1
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp1 description hxb-gpu01-eth1
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp2 description hxb-gpu03-eth1
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp1-2,swp31-32 link state up
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp1-2,swp31-32 link mtu 9216
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface lo ip address 10.255.0.11/32
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config diff
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r2</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set system hostname hxb-leaf-r2
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp31 description to-hxb-spine01-swp2
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp32 description to-hxb-spine02-swp2
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp1 description hxb-gpu01-eth2
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp2 description hxb-gpu03-eth2
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp1-2,swp31-32 link state up
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp1-2,swp31-32 link mtu 9216
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface lo ip address 10.255.0.12/32
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config diff
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r3</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set system hostname hxb-leaf-r3
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp31 description to-hxb-spine01-swp3
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp32 description to-hxb-spine02-swp3
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp1 description hxb-gpu02-eth1
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp2 description hxb-gpu04-eth1
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp1-2,swp31-32 link state up
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp1-2,swp31-32 link mtu 9216
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface lo ip address 10.255.0.13/32
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config diff
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r4</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set system hostname hxb-leaf-r4
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp31 description to-hxb-spine01-swp4
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp32 description to-hxb-spine02-swp4
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp1 description hxb-gpu02-eth2
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp2 description hxb-gpu04-eth2
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp1-2,swp31-32 link state up
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp1-2,swp31-32 link mtu 9216
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface lo ip address 10.255.0.14/32
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config diff
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p>On each server, bring the data NICs up so the leaves see link and LLDP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ubuntu@hxb-gpu01:~$ sudo ip link set eth1 up &amp;&amp; sudo ip link set eth2 up
+</code></pre></div>
+<p><strong>Check</strong> (on every switch)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv show interface
+</code></pre></div>
+<p><strong>Expected output</strong> (illustrative, trimmed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Interface  Admin Status  Oper Status  Speed  MTU    Type      Remote Host  Remote Port  Summary
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>---------  ------------  -----------  -----  -----  --------  -----------  -----------  ---------------------------
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>lo         up            up                  65536  loopback                            IP Address:  10.255.0.11/32
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>swp1       up            up           1G     9216   swp       hxb-gpu01    eth1
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>swp2       up            up           1G     9216   swp       hxb-gpu03    eth1
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>swp31      up            up           1G     9216   swp       hxb-spine01  swp1
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>swp32      up            up           1G     9216   swp       hxb-spine02  swp1
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every cabled port is admin <strong>up</strong>, oper <strong>up</strong>, MTU <strong>9216</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Remote Host</strong> and <strong>Remote Port</strong> (from LLDP) match the switch plan on every switch. Fix any mismatch now: BGP cannot fix cabling.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The loopback shows the planned 10.255.0.x/32.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Field note</p>
+<p>Cumulus VX reports a nominal port speed, often 1G. A real Spectrum-X leaf would show 400G or 800G. MTU is what matters here, and it is real.</p>
+</div>
+<h2 id="stage-2-underlay-ebgp-unnumbered">Stage 2 — Underlay: eBGP unnumbered<a class="headerlink" href="#stage-2-underlay-ebgp-unnumbered" title="Permanent link">&para;</a></h2>
+<p>Each switch gets its ASN, a router ID equal to its loopback, one unnumbered neighbour per fabric port, and a <code>network</code> statement for its loopback. <code>remote-as external</code> means "any ASN other than mine", which is why the same neighbour line works on every port. Configure the spines first, then the leaves.</p>
+<p><strong>hxb-spine01</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cumulus@hxb-spine01:mgmt:~$ nv set router bgp autonomous-system 65100
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>cumulus@hxb-spine01:mgmt:~$ nv set router bgp router-id 10.255.0.1
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp1 remote-as external
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp2 remote-as external
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp3 remote-as external
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp4 remote-as external
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.1/32
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>cumulus@hxb-spine01:mgmt:~$ nv config diff
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>cumulus@hxb-spine01:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-spine02</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cumulus@hxb-spine02:mgmt:~$ nv set router bgp autonomous-system 65100
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>cumulus@hxb-spine02:mgmt:~$ nv set router bgp router-id 10.255.0.2
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp1 remote-as external
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp2 remote-as external
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp3 remote-as external
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp4 remote-as external
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.2/32
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>cumulus@hxb-spine02:mgmt:~$ nv config diff
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>cumulus@hxb-spine02:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r1</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set router bgp autonomous-system 65101
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set router bgp router-id 10.255.0.11
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp neighbor swp31 remote-as external
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp neighbor swp32 remote-as external
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.11/32
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config diff
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r2</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set router bgp autonomous-system 65102
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set router bgp router-id 10.255.0.12
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp neighbor swp31 remote-as external
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp neighbor swp32 remote-as external
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.12/32
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config diff
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r3</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set router bgp autonomous-system 65103
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set router bgp router-id 10.255.0.13
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp neighbor swp31 remote-as external
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp neighbor swp32 remote-as external
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.13/32
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config diff
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r4</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set router bgp autonomous-system 65104
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set router bgp router-id 10.255.0.14
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp neighbor swp31 remote-as external
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp neighbor swp32 remote-as external
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast network 10.255.0.14/32
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp address-family ipv4-unicast multipaths ebgp 64
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config diff
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config apply -y
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Version note</p>
+<p>On some releases BGP also needs <code>nv set router bgp state enabled</code> before it starts. If <code>nv show router bgp</code> shows the state as disabled after you apply, set it to <code>enabled</code> and apply again. The <code>multipaths ebgp 64</code> line only makes the default explicit; if your release rejects it, leave it out and ECMP still works.</p>
+</div>
+<p>Wait 10–30 seconds after the last leaf applies, then check.</p>
+<p><strong>Check</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>cumulus@hxb-spine01:mgmt:~$ sudo vtysh -c "show ip bgp summary"
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ sudo vtysh -c "show ip route bgp"
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>cumulus@hxb-leaf-r1:mgmt:~$ ping -c 3 -M do -s 8972 -I 10.255.0.11 10.255.0.14
+</code></pre></div>
+<p><strong>Expected output on hxb-leaf-r1</strong> (illustrative; link-local addresses will differ):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>B&gt;* 10.255.0.1/32 [20/0] via fe80::4638:39ff:fe00:1, swp31, weight 1, 00:01:30
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>B&gt;* 10.255.0.2/32 [20/0] via fe80::4638:39ff:fe00:2, swp32, weight 1, 00:01:28
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>B&gt;* 10.255.0.12/32 [20/0] via fe80::4638:39ff:fe00:1, swp31, weight 1, 00:01:05
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  *                       via fe80::4638:39ff:fe00:2, swp32, weight 1, 00:01:05
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>B&gt;* 10.255.0.13/32 [20/0] via fe80::4638:39ff:fe00:1, swp31, weight 1, 00:00:58
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>  *                       via fe80::4638:39ff:fe00:2, swp32, weight 1, 00:00:58
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>B&gt;* 10.255.0.14/32 [20/0] via fe80::4638:39ff:fe00:1, swp31, weight 1, 00:00:50
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>  *                       via fe80::4638:39ff:fe00:2, swp32, weight 1, 00:00:50
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Each spine has four Established neighbours (AS 65101–65104), and each leaf has two (AS 65100): 8 sessions in total.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every leaf has <strong>two</strong> next hops, one per spine, to every other leaf loopback. That is ECMP, and the <code>fe80::</code> next hops show the sessions are unnumbered.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The spines have no route to each other's loopback. That is the shared spine ASN blocking valley paths, as designed, not a fault.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The 9000-byte ping with <code>-M do</code> succeeds from every leaf to every other leaf loopback, so MTU 9216 is in place end to end.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not start Stage 3 until every leaf has two paths to every other leaf. The leaf loopbacks are the VTEP addresses, so VXLAN tunnels ride on exactly these routes.</p>
+</div>
+<h2 id="stage-3-evpn-on-the-spines">Stage 3 — EVPN on the spines<a class="headerlink" href="#stage-3-evpn-on-the-spines" title="Permanent link">&para;</a></h2>
+<p>The spines are not VTEPs. They carry no tenant VRFs and no VNIs. They only need the <code>l2vpn-evpn</code> address family on their leaf sessions, so that they relay EVPN routes from one leaf to the others.</p>
+<p><strong>hxb-spine01</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cumulus@hxb-spine01:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp1 address-family l2vpn-evpn state enabled
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp2 address-family l2vpn-evpn state enabled
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp3 address-family l2vpn-evpn state enabled
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>cumulus@hxb-spine01:mgmt:~$ nv set vrf default router bgp neighbor swp4 address-family l2vpn-evpn state enabled
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>cumulus@hxb-spine01:mgmt:~$ nv config diff
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>cumulus@hxb-spine01:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-spine02</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>cumulus@hxb-spine02:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp1 address-family l2vpn-evpn state enabled
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp2 address-family l2vpn-evpn state enabled
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp3 address-family l2vpn-evpn state enabled
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>cumulus@hxb-spine02:mgmt:~$ nv set vrf default router bgp neighbor swp4 address-family l2vpn-evpn state enabled
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>cumulus@hxb-spine02:mgmt:~$ nv config diff
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>cumulus@hxb-spine02:mgmt:~$ nv config apply -y
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Version note</p>
+<p>Some releases relay EVPN on a spine with the address family alone. Setting <code>nv set evpn state enabled</code> on a spine is harmless, because without a VXLAN source address and VNIs the spine never becomes a VTEP. If NVUE rejects it on your release, leave it out.</p>
+</div>
+<p><strong>Check</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>nv config diff</code> showed only the <code>evpn</code> and <code>l2vpn-evpn</code> lines, with no change to the IPv4 underlay.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>nv show vrf default router bgp neighbor swp1 address-family</code> lists <code>l2vpn-evpn</code> as enabled. The EVPN sessions only come up once the leaves join in Stage 4.</li>
+</ul>
+<h2 id="stage-4-leaves-vteps-tenants-and-anycast-gateways">Stage 4 — Leaves: VTEPs, tenants and anycast gateways<a class="headerlink" href="#stage-4-leaves-vteps-tenants-and-anycast-gateways" title="Permanent link">&para;</a></h2>
+<p>This is the largest stage. Each leaf becomes a VTEP on its loopback, enables EVPN on both uplinks, creates both tenant VRFs with their L3 VNIs, creates its two <strong>local</strong> VLANs with their L2 VNIs and anycast gateways, and puts its two server ports into those VLANs. Each leaf block is complete: paste it, read the diff, and apply once.</p>
+<table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evpn state</code>, <code>nve vxlan source address</code>, <code>l2vpn-evpn</code> on swp31–32</td>
+<td>Makes the leaf a VTEP on its loopback and runs EVPN over the existing underlay sessions</td>
+</tr>
+<tr>
+<td><code>vrf … evpn vni</code></td>
+<td>Creates the tenant VRF and maps it to its L3 VNI (NVUE creates the hidden L3 VNI VLAN for you)</td>
+</tr>
+<tr>
+<td><code>redistribute connected</code> + <code>route-export to-evpn</code></td>
+<td>Advertises each tenant subnet as an EVPN type-5 route</td>
+</tr>
+<tr>
+<td><code>bridge domain br_default vlan … vni …</code></td>
+<td>Creates the VLAN and maps it to its L2 VNI</td>
+</tr>
+<tr>
+<td><code>interface vlanX vrf</code>, <code>ipv4 address</code>, <code>ipv4 vrr …</code></td>
+<td>The SVI in the tenant VRF, with a unique address and the anycast gateway <code>.1</code></td>
+</tr>
+<tr>
+<td><code>interface swpX bridge domain br_default access …</code></td>
+<td>The server-facing access port</td>
+</tr>
+</tbody>
+</table>
+<p><strong>hxb-leaf-r1</strong> (VLANs 110 and 210, SVI addresses end in <code>.11</code>)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set nve vxlan source address 10.255.0.11
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp neighbor swp31 address-family l2vpn-evpn state enabled
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf default router bgp neighbor swp32 address-family l2vpn-evpn state enabled
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf AURORA evpn vni 104001
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf BOREALIS evpn vni 104002
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set bridge domain br_default vlan 110 vni 10110
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set bridge domain br_default vlan 210 vni 10210
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan110 vrf AURORA
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan110 ipv4 address 172.16.10.11/24
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan110 ipv4 vrr address 172.16.10.1/24
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan110 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan110 ipv4 vrr state enabled
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan210 vrf BOREALIS
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan210 ipv4 address 172.17.10.11/24
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan210 ipv4 vrr address 172.17.10.1/24
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan210 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface vlan210 ipv4 vrr state enabled
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp1 bridge domain br_default access 110
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv set interface swp2 bridge domain br_default access 210
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config diff
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r2</strong> (VLANs 111 and 211, SVI addresses end in <code>.12</code>)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set nve vxlan source address 10.255.0.12
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp neighbor swp31 address-family l2vpn-evpn state enabled
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf default router bgp neighbor swp32 address-family l2vpn-evpn state enabled
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf AURORA evpn vni 104001
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf BOREALIS evpn vni 104002
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set bridge domain br_default vlan 111 vni 10111
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set bridge domain br_default vlan 211 vni 10211
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan111 vrf AURORA
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan111 ipv4 address 172.16.11.12/24
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan111 ipv4 vrr address 172.16.11.1/24
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan111 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan111 ipv4 vrr state enabled
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan211 vrf BOREALIS
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan211 ipv4 address 172.17.11.12/24
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan211 ipv4 vrr address 172.17.11.1/24
+<a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan211 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface vlan211 ipv4 vrr state enabled
+<a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp1 bridge domain br_default access 111
+<a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv set interface swp2 bridge domain br_default access 211
+<a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config diff
+<a id="__codelineno-23-27" name="__codelineno-23-27" href="#__codelineno-23-27"></a>cumulus@hxb-leaf-r2:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r3</strong> (VLANs 110 and 210, SVI addresses end in <code>.13</code>)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set nve vxlan source address 10.255.0.13
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp neighbor swp31 address-family l2vpn-evpn state enabled
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf default router bgp neighbor swp32 address-family l2vpn-evpn state enabled
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf AURORA evpn vni 104001
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf BOREALIS evpn vni 104002
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set bridge domain br_default vlan 110 vni 10110
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set bridge domain br_default vlan 210 vni 10210
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan110 vrf AURORA
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan110 ipv4 address 172.16.10.13/24
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan110 ipv4 vrr address 172.16.10.1/24
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan110 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan110 ipv4 vrr state enabled
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan210 vrf BOREALIS
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan210 ipv4 address 172.17.10.13/24
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan210 ipv4 vrr address 172.17.10.1/24
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan210 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface vlan210 ipv4 vrr state enabled
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp1 bridge domain br_default access 110
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv set interface swp2 bridge domain br_default access 210
+<a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config diff
+<a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a>cumulus@hxb-leaf-r3:mgmt:~$ nv config apply -y
+</code></pre></div>
+<p><strong>hxb-leaf-r4</strong> (VLANs 111 and 211, SVI addresses end in <code>.14</code>)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set evpn state enabled
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set nve vxlan source address 10.255.0.14
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp address-family l2vpn-evpn state enabled
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp neighbor swp31 address-family l2vpn-evpn state enabled
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf default router bgp neighbor swp32 address-family l2vpn-evpn state enabled
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf AURORA evpn vni 104001
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf BOREALIS evpn vni 104002
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf AURORA router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast redistribute connected state enabled
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set vrf BOREALIS router bgp address-family ipv4-unicast route-export to-evpn state enabled
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set bridge domain br_default vlan 111 vni 10111
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set bridge domain br_default vlan 211 vni 10211
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan111 vrf AURORA
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan111 ipv4 address 172.16.11.14/24
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan111 ipv4 vrr address 172.16.11.1/24
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan111 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan111 ipv4 vrr state enabled
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan211 vrf BOREALIS
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan211 ipv4 address 172.17.11.14/24
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan211 ipv4 vrr address 172.17.11.1/24
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan211 ipv4 vrr mac-address 00:00:5e:00:01:01
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface vlan211 ipv4 vrr state enabled
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp1 bridge domain br_default access 111
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv set interface swp2 bridge domain br_default access 211
+<a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config diff
+<a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a>cumulus@hxb-leaf-r4:mgmt:~$ nv config apply -y
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The four leaf blocks differ in only a handful of values: the VTEP address, the two VLAN and VNI numbers, the two SVI addresses and the access VLANs. One wrong digit in a VNI breaks one tenant subnet and nothing else, which makes it hard to spot. Compare each <code>nv config diff</code> with the tenant plan before you apply. Labs 11 and 12 show how to generate these blocks from one template so this cannot happen.</p>
+</div>
+<p><strong>Check</strong> (on each leaf)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ sudo vtysh -c "show bgp l2vpn evpn summary"
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ sudo vtysh -c "show evpn vni"
+</code></pre></div>
+<p><strong>Expected output on hxb-leaf-r1</strong> (illustrative; the MAC and ARP counts are low until the servers are up in Stage 5):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Neighbor           V   AS   MsgRcvd MsgSent  Up/Down State/PfxRcd PfxSnt
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>hxb-spine01(swp31) 4 65100      96      88 00:12:40           18     10
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>hxb-spine02(swp32) 4 65100      95      88 00:12:38           18     10
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>10110      L2   vxlan48               3        4        1               AURORA
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>10210      L2   vxlan48               3        4        1               BOREALIS
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>104001     L3   vxlan48               4        4        n/a             AURORA
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>104002     L3   vxlan48               4        4        n/a             BOREALIS
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Two Established EVPN sessions on every leaf, one per spine.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every leaf lists its two local L2 VNIs and both L3 VNIs, each tied to the right VRF.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Each L2 VNI has exactly <strong>one</strong> remote VTEP: leaf-r1 and leaf-r3 see each other for 10110 and 10210, and leaf-r2 and leaf-r4 see each other for 10111 and 10211. Each VLAN only lives on two leaves, so one remote VTEP is correct.</li>
+</ul>
+<h2 id="stage-5-servers">Stage 5 — Servers<a class="headerlink" href="#stage-5-servers" title="Permanent link">&para;</a></h2>
+<p>Each server has one NIC in each of its tenant's two subnets. By default, Linux would reach the other rail's subnet directly through the other NIC and never use the fabric's routing. To make each NIC behave like a rail-aligned GPU NIC, each one gets its own routing table and a source-based rule: traffic from eth1's address leaves through eth1's anycast gateway, and traffic from eth2's address leaves through eth2's. The management NIC, eth0, and its default route are not touched.</p>
+<figure>
+<p><img alt="Figure 5.2: Per-NIC routing on hxb-gpu01" loading="lazy" src="../img/fig-5_2.png" /></p>
+<figcaption><strong>Per-NIC routing on hxb-gpu01.</strong> Source-based rules pick a routing table per NIC. Traffic from 172.16.10.101 leaves eth1 towards leaf-r1's anycast gateway, so a packet to the other rail is routed through the tenant's L3 VNI.</figcaption>
+</figure>
+<p>On each server, create <code>/etc/netplan/60-fabric.yaml</code> with the file below for that server, then apply it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ubuntu@hxb-gpu01:~$ sudo nano /etc/netplan/60-fabric.yaml
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>ubuntu@hxb-gpu01:~$ sudo chmod 600 /etc/netplan/60-fabric.yaml
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>ubuntu@hxb-gpu01:~$ sudo netplan try
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>ubuntu@hxb-gpu01:~$ sudo netplan apply
+</code></pre></div>
+<p><code>netplan try</code> rolls the change back after 120 seconds unless you press Enter, so a typo cannot cut you off. Press Enter when it asks.</p>
+<p><strong>hxb-gpu01</strong> (AURORA)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nt">network</span><span class="p">:</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">    </span><span class="nt">eth1</span><span class="p">:</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.16.10.101/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span><span class="w">          </span><span class="c1"># rest of AURORA, main table</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.1</span>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">          </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span><span class="w">          </span><span class="c1"># rest of AURORA, eth1-sourced traffic</span>
+<a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.1</span>
+<a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.101</span>
+<a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.0/24</span>
+<a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span><span class="w">                 </span><span class="c1"># own subnet stays on the main table (bridged)</span>
+<a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.101</span>
+<a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+<a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a><span class="w">    </span><span class="nt">eth2</span><span class="p">:</span>
+<a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.16.11.101/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-29-26" name="__codelineno-29-26" href="#__codelineno-29-26"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-29-27" name="__codelineno-29-27" href="#__codelineno-29-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span>
+<a id="__codelineno-29-28" name="__codelineno-29-28" href="#__codelineno-29-28"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.1</span>
+<a id="__codelineno-29-29" name="__codelineno-29-29" href="#__codelineno-29-29"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-29-30" name="__codelineno-29-30" href="#__codelineno-29-30"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-29-31" name="__codelineno-29-31" href="#__codelineno-29-31"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-29-32" name="__codelineno-29-32" href="#__codelineno-29-32"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.101</span>
+<a id="__codelineno-29-33" name="__codelineno-29-33" href="#__codelineno-29-33"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.0/24</span>
+<a id="__codelineno-29-34" name="__codelineno-29-34" href="#__codelineno-29-34"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-29-35" name="__codelineno-29-35" href="#__codelineno-29-35"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-29-36" name="__codelineno-29-36" href="#__codelineno-29-36"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.101</span>
+<a id="__codelineno-29-37" name="__codelineno-29-37" href="#__codelineno-29-37"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-29-38" name="__codelineno-29-38" href="#__codelineno-29-38"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+</code></pre></div>
+<p><strong>hxb-gpu02</strong> (AURORA)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nt">network</span><span class="p">:</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="nt">eth1</span><span class="p">:</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.16.10.102/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.1</span>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">          </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span>
+<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.1</span>
+<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.102</span>
+<a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.0/24</span>
+<a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.10.102</span>
+<a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+<a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="w">    </span><span class="nt">eth2</span><span class="p">:</span>
+<a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.16.11.102/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.0.0/16</span>
+<a id="__codelineno-30-28" name="__codelineno-30-28" href="#__codelineno-30-28"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.1</span>
+<a id="__codelineno-30-29" name="__codelineno-30-29" href="#__codelineno-30-29"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-30-30" name="__codelineno-30-30" href="#__codelineno-30-30"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-30-31" name="__codelineno-30-31" href="#__codelineno-30-31"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-30-32" name="__codelineno-30-32" href="#__codelineno-30-32"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.102</span>
+<a id="__codelineno-30-33" name="__codelineno-30-33" href="#__codelineno-30-33"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.0/24</span>
+<a id="__codelineno-30-34" name="__codelineno-30-34" href="#__codelineno-30-34"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-30-35" name="__codelineno-30-35" href="#__codelineno-30-35"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-30-36" name="__codelineno-30-36" href="#__codelineno-30-36"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.11.102</span>
+<a id="__codelineno-30-37" name="__codelineno-30-37" href="#__codelineno-30-37"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-30-38" name="__codelineno-30-38" href="#__codelineno-30-38"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+</code></pre></div>
+<p><strong>hxb-gpu03</strong> (BOREALIS)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="nt">network</span><span class="p">:</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">    </span><span class="nt">eth1</span><span class="p">:</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.17.10.103/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.1</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">          </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.1</span>
+<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.103</span>
+<a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.0/24</span>
+<a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.103</span>
+<a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+<a id="__codelineno-31-23" name="__codelineno-31-23" href="#__codelineno-31-23"></a><span class="w">    </span><span class="nt">eth2</span><span class="p">:</span>
+<a id="__codelineno-31-24" name="__codelineno-31-24" href="#__codelineno-31-24"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-31-25" name="__codelineno-31-25" href="#__codelineno-31-25"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.17.11.103/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-31-26" name="__codelineno-31-26" href="#__codelineno-31-26"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-31-27" name="__codelineno-31-27" href="#__codelineno-31-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-31-28" name="__codelineno-31-28" href="#__codelineno-31-28"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.1</span>
+<a id="__codelineno-31-29" name="__codelineno-31-29" href="#__codelineno-31-29"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-31-30" name="__codelineno-31-30" href="#__codelineno-31-30"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-31-31" name="__codelineno-31-31" href="#__codelineno-31-31"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-31-32" name="__codelineno-31-32" href="#__codelineno-31-32"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.103</span>
+<a id="__codelineno-31-33" name="__codelineno-31-33" href="#__codelineno-31-33"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.0/24</span>
+<a id="__codelineno-31-34" name="__codelineno-31-34" href="#__codelineno-31-34"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-31-35" name="__codelineno-31-35" href="#__codelineno-31-35"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-31-36" name="__codelineno-31-36" href="#__codelineno-31-36"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.103</span>
+<a id="__codelineno-31-37" name="__codelineno-31-37" href="#__codelineno-31-37"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-31-38" name="__codelineno-31-38" href="#__codelineno-31-38"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+</code></pre></div>
+<p><strong>hxb-gpu04</strong> (BOREALIS)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nt">network</span><span class="p">:</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">    </span><span class="nt">eth1</span><span class="p">:</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.17.10.104/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.1</span>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w">          </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.1</span>
+<a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.104</span>
+<a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.0/24</span>
+<a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.10.104</span>
+<a id="__codelineno-32-21" name="__codelineno-32-21" href="#__codelineno-32-21"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">101</span>
+<a id="__codelineno-32-22" name="__codelineno-32-22" href="#__codelineno-32-22"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+<a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a><span class="w">    </span><span class="nt">eth2</span><span class="p">:</span>
+<a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a><span class="w">      </span><span class="nt">mtu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9000</span>
+<a id="__codelineno-32-25" name="__codelineno-32-25" href="#__codelineno-32-25"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">172.17.11.104/24</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-32-26" name="__codelineno-32-26" href="#__codelineno-32-26"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+<a id="__codelineno-32-27" name="__codelineno-32-27" href="#__codelineno-32-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.0.0/16</span>
+<a id="__codelineno-32-28" name="__codelineno-32-28" href="#__codelineno-32-28"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.1</span>
+<a id="__codelineno-32-29" name="__codelineno-32-29" href="#__codelineno-32-29"></a><span class="w">          </span><span class="nt">on-link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-32-30" name="__codelineno-32-30" href="#__codelineno-32-30"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-32-31" name="__codelineno-32-31" href="#__codelineno-32-31"></a><span class="w">      </span><span class="nt">routing-policy</span><span class="p">:</span>
+<a id="__codelineno-32-32" name="__codelineno-32-32" href="#__codelineno-32-32"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.104</span>
+<a id="__codelineno-32-33" name="__codelineno-32-33" href="#__codelineno-32-33"></a><span class="w">          </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.0/24</span>
+<a id="__codelineno-32-34" name="__codelineno-32-34" href="#__codelineno-32-34"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">254</span>
+<a id="__codelineno-32-35" name="__codelineno-32-35" href="#__codelineno-32-35"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-32-36" name="__codelineno-32-36" href="#__codelineno-32-36"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.17.11.104</span>
+<a id="__codelineno-32-37" name="__codelineno-32-37" href="#__codelineno-32-37"></a><span class="w">          </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">102</span>
+<a id="__codelineno-32-38" name="__codelineno-32-38" href="#__codelineno-32-38"></a><span class="w">          </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">110</span>
+</code></pre></div>
+<p>Finally, on every server, ping both anycast gateways, one from each NIC. This fills the leaves' ARP and MAC tables, so every host is advertised in EVPN before the tests in Stage 6:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>ubuntu@hxb-gpu01:~$ ping -c 2 -I 172.16.10.101 172.16.10.1
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>ubuntu@hxb-gpu01:~$ ping -c 2 -I 172.16.11.101 172.16.11.1
+</code></pre></div>
+<p>On hxb-gpu03 and hxb-gpu04 the gateways are 172.17.10.1 and 172.17.11.1.</p>
+<p><strong>Check</strong> (on each server)</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Both gateway pings succeed with 0% loss.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ip rule show</code> lists the four rules at priorities 100 and 110.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>ip route</code> still shows the default route on eth0.</li>
+</ul>
+<h2 id="stage-6-prove-the-fabric-end-to-end">Stage 6 — Prove the fabric end to end<a class="headerlink" href="#stage-6-prove-the-fabric-end-to-end" title="Permanent link">&para;</a></h2>
+<p>A fabric is not built until you have proved it does what the design says. These four tests cover the three kinds of traffic it carries, plus jumbo frames.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>From hxb-gpu01</th>
+<th>Expected</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same rail, same subnet</td>
+<td><code>ping -c 3 -I 172.16.10.101 172.16.10.102</code></td>
+<td>Replies with <strong>TTL 64</strong></td>
+<td>Bridged across the fabric in L2 VNI 10110; no router touched the packet</td>
+</tr>
+<tr>
+<td>Across rails, same tenant</td>
+<td><code>ping -c 3 -I 172.16.10.101 172.16.11.102</code></td>
+<td>Replies with <strong>TTL 62</strong></td>
+<td>Routed twice, by the ingress and egress leaf, through L3 VNI 104001: symmetric IRB</td>
+</tr>
+<tr>
+<td>Jumbo frames</td>
+<td><code>ping -c 2 -M do -s 8972 -I 172.16.10.101 172.16.10.102</code></td>
+<td>Replies, no fragmentation</td>
+<td>A 9000-byte tenant frame plus VXLAN overhead fits the 9216-byte underlay</td>
+</tr>
+<tr>
+<td>Between tenants</td>
+<td>see below</td>
+<td><strong>Fails</strong></td>
+<td>AURORA cannot reach BOREALIS, even on the same leaf</td>
+</tr>
+</tbody>
+</table>
+<p>Run the matching tests for BOREALIS from hxb-gpu03:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>ubuntu@hxb-gpu03:~$ ping -c 3 -I 172.17.10.103 172.17.10.104
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>ubuntu@hxb-gpu03:~$ ping -c 3 -I 172.17.10.103 172.17.11.104
+</code></pre></div>
+<p><strong>Prove the isolation.</strong> A correctly built AURORA host has no route to BOREALIS at all, so a plain ping would leave through eth0 and prove nothing. Point hxb-gpu01 at its gateway for the BOREALIS range, as a misconfigured or hostile host might, and try:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>ubuntu@hxb-gpu01:~$ sudo ip route add 172.17.0.0/16 via 172.16.10.1 dev eth1 table 101
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>ubuntu@hxb-gpu01:~$ ping -c 3 -I 172.16.10.101 172.17.10.103
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>ubuntu@hxb-gpu01:~$ sudo ip route del 172.17.0.0/16 via 172.16.10.1 dev eth1 table 101
+</code></pre></div>
+<p>The ping fails with <code>Destination Net Unreachable</code> or 100% loss. hxb-gpu03 is on the same leaf, but VRF AURORA on leaf-r1 has no route to 172.17.0.0/16. Confirm it on the leaf:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ sudo vtysh -c "show ip route vrf AURORA"
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ sudo vtysh -c "show bgp l2vpn evpn route type prefix"
+</code></pre></div>
+<p>VRF AURORA contains only 172.16.x routes. The BOREALIS type-5 routes did reach leaf-r1, but they carry BOREALIS's route target (<code>…:104002</code>), so VRF AURORA never imported them.</p>
+<p><strong>Final check</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Same-rail pings in both tenants succeed with TTL 64.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cross-rail pings in both tenants succeed with TTL 62.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The 9000-byte ping succeeds without fragmentation.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AURORA cannot reach BOREALIS, and each tenant VRF contains only its own prefixes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>nv config diff</code> is empty on every switch, so nothing is left pending.</li>
+</ul>
+<h2 id="save-the-build">Save the build<a class="headerlink" href="#save-the-build" title="Permanent link">&para;</a></h2>
+<p>You now have a working AI fabric. Protect it before you do anything else.</p>
+<ol>
+<li>
+<p>On every switch, make sure startup matches applied:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config diff applied startup
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>cumulus@hxb-leaf-r1:mgmt:~$ nv config save
+</code></pre></div>
+</li>
+<li>
+<p>Keep a copy of each switch's configuration on the oob-mgmt-server. This is the start of configuration as code (Lab 11):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>ubuntu@oob-mgmt-server:~$ mkdir -p ~/helix-b-build
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>ubuntu@oob-mgmt-server:~$ for h in hxb-spine01 hxb-spine02 hxb-leaf-r1 hxb-leaf-r2 hxb-leaf-r3 hxb-leaf-r4; do ssh cumulus@$h "nv config show -o commands" &gt; ~/helix-b-build/$h.txt; done
+</code></pre></div>
+<p>Each file holds the complete set of <code>nv set</code> commands for that switch, so you can rebuild it on a blank switch by pasting it back in. If your release does not accept <code>-o commands</code>, use <code>nv config show</code> to save the YAML instead.</p>
+</li>
+<li>
+<p>In the Air console, click <strong>Stop Simulation and Store Checkpoint</strong>, and mark the checkpoint as a favourite named <code>fabric-built</code> (Lab 6 shows how). Stopped simulations do not use compute-hour credits, and you can return to this exact point at any time.</p>
+</li>
+</ol>
+<h2 id="if-a-stage-fails">If a stage fails<a class="headerlink" href="#if-a-stage-fails" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Most likely cause</th>
+<th>First command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLDP shows the wrong neighbour</td>
+<td>Cabling differs from the plan, or the wrong JSON was imported</td>
+<td><code>nv show interface</code> on both ends</td>
+</tr>
+<tr>
+<td>A BGP session stays <code>Active</code> or <code>Idle</code></td>
+<td>Port down, or a numeric <code>remote-as</code> that does not match the neighbour</td>
+<td><code>sudo vtysh -c "show bgp neighbors swp31"</code>, look for <code>Bad Peer AS</code></td>
+</tr>
+<tr>
+<td>A leaf has one path to another leaf instead of two</td>
+<td>One uplink session is down</td>
+<td><code>nv show vrf default router bgp neighbor</code></td>
+</tr>
+<tr>
+<td>The 9000-byte ping fails with <code>message too long</code></td>
+<td>A port somewhere on the path is not at MTU 9216</td>
+<td><code>nv show interface</code> on each switch in the path</td>
+</tr>
+<tr>
+<td>An L2 VNI shows 0 remote VTEPs</td>
+<td>VNI typed differently on the two leaves</td>
+<td><code>nv show bridge domain br_default vlan</code> on both leaves</td>
+</tr>
+<tr>
+<td>Bridged traffic works, routed traffic fails for one leaf</td>
+<td>The L3 VNI is missing on that leaf</td>
+<td><code>nv show vrf AURORA evpn</code> on that leaf</td>
+</tr>
+<tr>
+<td>A server cannot ping its gateway</td>
+<td>Wrong access VLAN, or the VRR MAC or address differs</td>
+<td><code>nv show interface vlan110</code> and <code>nv show interface swp1</code></td>
+</tr>
+<tr>
+<td>The server lost SSH after netplan</td>
+<td>eth0's netplan file was changed or removed</td>
+<td>Use the Air console for that server and restore <code>50-cloud-init.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Labs 2, 5 and 7 cover each of these faults as a full break-and-fix exercise.</p>
+<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<p>The fabric on this page is the starting point for most of the remaining labs.</p>
+<table>
+<thead>
+<tr>
+<th>Next step</th>
+<th>Lab</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add lossless RoCE QoS</td>
+<td><a href="../lab03/">Lab 3</a></td>
+<td>Lab 3 normally runs before EVPN. On this fabric, do Tasks 2–5 (the RoCE profile, Soft-RoCE and traffic-class marking). Skip Task 1, because the temporary VLAN 100 would take the server ports away from the tenants, and skip Task 6, because hxb-gpu01 and hxb-gpu03 are now in different tenants. Lab 9 runs perftest across the fabric instead</td>
+</tr>
+<tr>
+<td>Add adaptive routing, ECMP tuning and telemetry</td>
+<td><a href="../lab04/">Lab 4</a></td>
+<td>Works on top of this fabric as written</td>
+</tr>
+<tr>
+<td>Checkpoints, cloning and the Air SDK</td>
+<td><a href="../lab06/">Lab 6</a></td>
+<td>Protect the build you just made</td>
+</tr>
+<tr>
+<td>Monitor and troubleshoot the fabric</td>
+<td><a href="../lab07/">Lab 7</a></td>
+<td>Starts from this state</td>
+</tr>
+<tr>
+<td>Test RDMA performance across the fabric</td>
+<td><a href="../lab09/">Lab 9</a></td>
+<td>Runs over the AURORA tenant. It expects the RDMA tools from Lab 3, Task 4</td>
+</tr>
+<tr>
+<td>Kubernetes and the Network Operator</td>
+<td><a href="../lab10/">Lab 10</a></td>
+<td>Runs on the GPU servers over this fabric</td>
+</tr>
+<tr>
+<td>Generate this configuration from a template</td>
+<td><a href="../lab11/">Lab 11</a></td>
+<td>Turns Stages 1 and 2 into one template and a variables file</td>
+</tr>
+<tr>
+<td>Build tenants with Ansible</td>
+<td><a href="../lab12/">Lab 12</a></td>
+<td>Turns Stage 4 into a playbook</td>
+</tr>
+<tr>
+<td>Capstone troubleshooting challenge</td>
+<td><a href="../lab13/">Lab 13</a></td>
+<td>Take the <code>fabric-built</code> checkpoint first, so you can always go back</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exam-tie-in">Exam tie-in<a class="headerlink" href="#exam-tie-in" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>2.1</strong> — Every Spectrum-X switch is configured with the same NVUE workflow: <code>nv set</code>, <code>nv config diff</code>, <code>nv config apply</code>, <code>nv config save</code>.</li>
+<li><strong>1.2 / 2.1</strong> — The underlay is eBGP unnumbered with a private ASN per leaf and a shared spine ASN. Only loopbacks are advertised, and each extra spine adds an equal-cost path.</li>
+<li><strong>2.3</strong> — EVPN multi-tenancy needs a VTEP source, the <code>l2vpn-evpn</code> address family on leaves and spines, a VRF with an L3 VNI per tenant, VLAN-to-L2 VNI mappings, anycast gateways and type-5 export. Route targets provide the isolation.</li>
+<li><strong>2.3 / 5.3</strong> — Know how to prove the result: TTL 64 for bridged traffic, TTL 62 for symmetric IRB, and an empty route lookup in the wrong VRF for isolation.</li>
+<li><strong>2.4</strong> — NVIDIA Air runs the real NVUE and FRR on Cumulus VX, so the whole build and every verification command above are the same as on a Spectrum switch.</li>
+</ul>
+<hr />
+<div class="admonition abstract">
+<p class="admonition-title">Go deeper</p>
+<p>The matching book chapters cover the exam objectives for this build in full, with a Q&amp;A pack of about 40 exam-style questions per chapter.</p>
+<p><a class="md-button md-button--primary" href="https://leanpub.com/nvidiancp-aincertificationguide">Get the book on Leanpub</a> <a class="md-button" href="https://github.com/Cloudfoxy-Ltd/ncp-ain-guide/issues/new?template=erratum.yml">Report a problem with this lab</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lab00/" class="md-footer__link md-footer__link--next" aria-label="Next: Lab 0 — Air and topology">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Lab 0 — Air and topology
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Vakeesan Thevarajah · Cloudfoxy Ltd · Lab guide CC BY-NC-SA 4.0 · Independent, not endorsed by NVIDIA
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "navigation.top", "content.code.copy", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

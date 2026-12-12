@@ -1363,12 +1363,44 @@
 </thead>
 <tbody>
 <tr>
+<td>12 Dec 2026</td>
+<td>First edition, 2026</td>
+<td>Ch. 6, adaptive routing configuration and troubleshooting scenario; "High-frequency telemetry (HFT)" example</td>
 <td>—</td>
 <td>—</td>
+<td>The AR commands (<code>nv set interface swp49-52 router adaptive-routing state enabled</code> and the matching <code>nv show</code>) and the HFT command <code>nv set interface swp1s0-1,swp49-52 telemetry hft state enabled</code> apply AR and HFT to unbroken 800G uplinks. That contradicts the chapter's own rules: AR is supported at 400G and 200G only, and HFT doesn't support 8-lane ports. Use the 400G broken-out uplinks from the Ch. 4 correction, for example <code>swp49s0,swp50s0,swp51s0,swp52s0</code> (one 400G uplink per spine). Ch. 9's troubleshooting scenario, where AR and HFT fail on unbroken uplinks, is correct as printed.</td>
+</tr>
+<tr>
+<td>12 Dec 2026</td>
+<td>First edition, 2026</td>
+<td>Ch. 4, Helix-B port configuration (<code>swp49-64 … # 800G uplinks to spines</code>) and the field note on "16 × 800G uplinks"</td>
 <td>—</td>
 <td>—</td>
+<td>Helix-B's uplinks must be broken out like the node ports, because Spectrum-X adaptive routing (Ch. 6) runs on 400G and 200G links only, and HFT doesn't support unbroken 8-lane ports. Add <code>nv set interface swp49-64 link breakout 2x   # 16 × 800G → 32 × 400G uplinks to spines</code>. In the field note, "16 × 800G uplinks" should read "16 × 800G uplink ports, broken out to 32 × 400G links". Non-blocking capacity is unchanged (32 × 400G down, 32 × 400G up). After breakout, the uplinks are named <code>swp49s0</code>, <code>swp49s1</code> and so on, so the book's one-uplink-per-spine examples on <code>swp49</code>–<code>swp52</code> stand for <code>swp49s0</code>, <code>swp50s0</code>, <code>swp51s0</code> and <code>swp52s0</code>.</td>
+</tr>
+<tr>
+<td>12 Dec 2026</td>
+<td>First edition, 2026</td>
+<td>Ch. 22, section 22.4, field note after the VLAN playbook</td>
 <td>—</td>
-<td>No confirmed errata yet.</td>
+<td>—</td>
+<td>"…would stop the rollout before it reached the other seven" should read "…would stop the rollout after the first batch of two leaves, before it reached the remaining six". The playbook uses <code>serial: 2</code> across eight rail leaves, so the first batch is two leaves, not one.</td>
+</tr>
+<tr>
+<td>12 Dec 2026</td>
+<td>First edition, 2026</td>
+<td>Ch. 22, heading "Opening problem: sixteen switches, four VLANs, one typo"</td>
+<td>—</td>
+<td>—</td>
+<td>The heading should read "twelve switches". Helix-B has eight rail leaves (<code>hxb-leaf-r1</code>…<code>r8</code>) and four spines (<code>hxb-spine01</code>…<code>04</code>), as the opening paragraph and the inventory say.</td>
+</tr>
+<tr>
+<td>12 Dec 2026</td>
+<td>First edition, 2026</td>
+<td>Ch. 18, section 18.2, Figure 18.2 (caption and chart title)</td>
+<td>—</td>
+<td>—</td>
+<td>The incident leaf is <code>hxb-leaf-r5</code>, not <code>hxb-leaf-r3</code>. Figure 18.2 should be titled "hxb-leaf-r5 resource utilisation during the incident", to match the troubleshooting scenario that cites it. The healthy-baseline output on <code>hxb-leaf-r3</code> earlier in section 18.2 is correct.</td>
 </tr>
 </tbody>
 </table>

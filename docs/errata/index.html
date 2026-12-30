@@ -1495,6 +1495,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chapter-11-infiniband-and-the-subnet-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 11: InfiniBand and the Subnet Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 11: InfiniBand and the Subnet Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-subnet-manager-on-the-two-ufm-servers-section-114-figures-07-111-and-114-questions-c8-and-d4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Subnet Manager on the two UFM servers (section 11.4, figures 0.7, 11.1 and 11.4, questions C8 and D4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chapter-12-infiniband-bring-up-and-ufm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2556,6 +2584,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chapter-11-infiniband-and-the-subnet-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 11: InfiniBand and the Subnet Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 11: InfiniBand and the Subnet Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-subnet-manager-on-the-two-ufm-servers-section-114-figures-07-111-and-114-questions-c8-and-d4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Subnet Manager on the two UFM servers (section 11.4, figures 0.7, 11.1 and 11.4, questions C8 and D4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chapter-12-infiniband-bring-up-and-ufm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3241,6 +3297,14 @@
 <p><code>netq show roce-counters</code> needs a direction: add <code>tx</code> or <code>rx</code>, for example <code>netq show roce-counters rx roce</code>.</p>
 <p><code>netq config add agent wjh</code> runs on each switch. The example shows the prompt of the NetQ server, although its comment is right.</p>
 <p>Source: <a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-53/More-Documents/NetQ-CLI-Reference-Manual/show/">NetQ 5.3 command reference</a></p>
+<h3 id="chapter-11-infiniband-and-the-subnet-manager">Chapter 11: InfiniBand and the Subnet Manager<a class="headerlink" href="#chapter-11-infiniband-and-the-subnet-manager" title="Permanent link">&para;</a></h3>
+<h4 id="the-subnet-manager-on-the-two-ufm-servers-section-114-figures-07-111-and-114-questions-c8-and-d4">The Subnet Manager on the two UFM servers (section 11.4, figures 0.7, 11.1 and 11.4, questions C8 and D4)<a class="headerlink" href="#the-subnet-manager-on-the-two-ufm-servers-section-114-figures-07-111-and-114-questions-c8-and-d4" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> both UFM servers run a Subnet Manager. ufm-a1 has priority 14 and is the master. ufm-a2 has priority 12 and waits as the standby.</p>
+<p><strong>Correct:</strong> in a normal UFM high-availability pair, UFM and its Subnet Manager run only on the active server, as Chapter 12 describes. If that server fails, the cluster software starts UFM on the other one. The two servers do not have separate priorities: UFM lists <code>sm_priority</code> as 15 and read-only.</p>
+<p>The election rules themselves are right: the highest priority wins, then the lowest GUID, and a standby polls the master. They apply when you run separate Subnet Managers, for example OpenSM on two hosts.</p>
+<p>For question C8, answer: run UFM as an HA pair, leave its priority alone, and disable the Subnet Manager on every switch. Where a sample <code>sminfo</code> output or a question gives UFM priority 14 (Chapters 11 and 12, mock exam 2 question 2), read it as 15. No answer letters change.</p>
+<p>NVIDIA’s manual does not say in so many words that the standby server runs no Subnet Manager. This follows from its setup steps, which start UFM through the cluster on the master server, and from the manual’s warning that any other active Subnet Manager prevents UFM from running.</p>
+<p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/running-ufm-server-software">Running the UFM server software</a>, <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/ufm-subnet-manager-default-properties">UFM Subnet Manager default properties</a></p>
 <h3 id="chapter-12-infiniband-bring-up-and-ufm">Chapter 12: InfiniBand bring-up and UFM<a class="headerlink" href="#chapter-12-infiniband-bring-up-and-ufm" title="Permanent link">&para;</a></h3>
 <h4 id="subnet-manager-priority-in-ufm-section-124">Subnet Manager priority in UFM (section 12.4)<a class="headerlink" href="#subnet-manager-priority-in-ufm-section-124" title="Permanent link">&para;</a></h4>
 <p><strong>The book says:</strong> set <code>sm_priority</code> to 14 on the first UFM server.</p>

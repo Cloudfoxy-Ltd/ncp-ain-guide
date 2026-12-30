@@ -263,6 +263,22 @@ Source: [NetQ 5.3 command reference](https://docs.nvidia.com/networking-ethernet
 
 Source: [NetQ 5.3 command reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-53/More-Documents/NetQ-CLI-Reference-Manual/show/)
 
+### Chapter 11: InfiniBand and the Subnet Manager
+
+#### The Subnet Manager on the two UFM servers (section 11.4, figures 0.7, 11.1 and 11.4, questions C8 and D4)
+
+**The book says:** both UFM servers run a Subnet Manager. ufm-a1 has priority 14 and is the master. ufm-a2 has priority 12 and waits as the standby.
+
+**Correct:** in a normal UFM high-availability pair, UFM and its Subnet Manager run only on the active server, as Chapter 12 describes. If that server fails, the cluster software starts UFM on the other one. The two servers do not have separate priorities: UFM lists `sm_priority` as 15 and read-only.
+
+The election rules themselves are right: the highest priority wins, then the lowest GUID, and a standby polls the master. They apply when you run separate Subnet Managers, for example OpenSM on two hosts.
+
+For question C8, answer: run UFM as an HA pair, leave its priority alone, and disable the Subnet Manager on every switch. Where a sample `sminfo` output or a question gives UFM priority 14 (Chapters 11 and 12, mock exam 2 question 2), read it as 15. No answer letters change.
+
+NVIDIA’s manual does not say in so many words that the standby server runs no Subnet Manager. This follows from its setup steps, which start UFM through the cluster on the master server, and from the manual’s warning that any other active Subnet Manager prevents UFM from running.
+
+Source: [Running the UFM server software](https://networking-docs.nvidia.com/ufmenterpriseum/6251/running-ufm-server-software), [UFM Subnet Manager default properties](https://networking-docs.nvidia.com/ufmenterpriseum/6251/ufm-subnet-manager-default-properties)
+
 ### Chapter 12: InfiniBand bring-up and UFM
 
 #### Subnet Manager priority in UFM (section 12.4)

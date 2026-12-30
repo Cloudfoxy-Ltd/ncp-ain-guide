@@ -1656,6 +1656,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sample-qos-settings-section-141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample QoS settings (section 14.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sharp-default-in-ufm-section-144-and-the-troubleshooting-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SHARP default in UFM (section 14.4 and the troubleshooting scenario)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2767,6 +2789,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sample-qos-settings-section-141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample QoS settings (section 14.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sharp-default-in-ufm-section-144-and-the-troubleshooting-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SHARP default in UFM (section 14.4 and the troubleshooting scenario)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3390,6 +3434,14 @@
 <p><strong>The book says:</strong> streaming aggregation came with SHARPv3 on Quantum-2.</p>
 <p><strong>Correct:</strong> it was already supported on Quantum HDR switches with ConnectX-6 adapters, the SHARPv2 generation. The answer to B42 is unchanged.</p>
 <p>Source: <a href="https://docs.nvidia.com/networking/display/sharpv320/release+notes+change+history">SHARP release history</a></p>
+<h4 id="sample-qos-settings-section-141">Sample QoS settings (section 14.1)<a class="headerlink" href="#sample-qos-settings-section-141" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> the sample <code>opensm.conf</code> uses <code>qos_high_limit 255</code> with eight virtual lanes.</p>
+<p><strong>Correct:</strong> 255 means no limit, so lanes that are only in the low-priority table can be starved. Use a finite value. UFM also limits the number of working lanes with <code>max_op_vls</code>, which defaults to 2 in the current manual, so an eight-lane map needs that raised too. Changing it makes every link in the fabric go down and come back, so plan a maintenance window.</p>
+<p>Source: <a href="https://raw.githubusercontent.com/linux-rdma/opensm/master/doc/QoS_management_in_OpenSM.txt">OpenSM QoS guide</a>, <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/ufm-subnet-manager-default-properties">UFM 6.25 defaults</a></p>
+<h4 id="sharp-default-in-ufm-section-144-and-the-troubleshooting-scenario">SHARP default in UFM (section 14.4 and the troubleshooting scenario)<a class="headerlink" href="#sharp-default-in-ufm-section-144-and-the-troubleshooting-scenario" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> SHARP aggregation management was left off at installation.</p>
+<p><strong>Correct:</strong> this depends on the release. <code>sharp_enabled</code> is false by default in the UFM 6.22 manual, and true by default in the 6.23 and 6.25 manuals. On a recent release, the scenario fits only if somebody turned it off. The check and the fix are unchanged.</p>
+<p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/nvidia-sharp-integration">UFM 6.25 SHARP integration</a>, <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6221/appendix-nvidia-sharp-integration">UFM 6.22 SHARP integration</a></p>
 <h3 id="chapter-15-monitoring-with-ufm">Chapter 15: Monitoring with UFM<a class="headerlink" href="#chapter-15-monitoring-with-ufm" title="Permanent link">&para;</a></h3>
 <h4 id="do-not-multiply-ufm-telemetry-by-four-section-153-lab-15">Do not multiply UFM telemetry by four (section 15.3, lab 15)<a class="headerlink" href="#do-not-multiply-ufm-telemetry-by-four-section-153-lab-15" title="Permanent link">&para;</a></h4>
 <p><strong>The book says:</strong> use the “times four” formula for raw counters and for the UFM telemetry file.</p>

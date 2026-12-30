@@ -360,6 +360,22 @@ Source: [UFM 6.25 defaults](https://networking-docs.nvidia.com/ufmenterpriseum/6
 
 Source: [SHARP release history](https://docs.nvidia.com/networking/display/sharpv320/release+notes+change+history)
 
+#### Sample QoS settings (section 14.1)
+
+**The book says:** the sample `opensm.conf` uses `qos_high_limit 255` with eight virtual lanes.
+
+**Correct:** 255 means no limit, so lanes that are only in the low-priority table can be starved. Use a finite value. UFM also limits the number of working lanes with `max_op_vls`, which defaults to 2 in the current manual, so an eight-lane map needs that raised too. Changing it makes every link in the fabric go down and come back, so plan a maintenance window.
+
+Source: [OpenSM QoS guide](https://raw.githubusercontent.com/linux-rdma/opensm/master/doc/QoS_management_in_OpenSM.txt), [UFM 6.25 defaults](https://networking-docs.nvidia.com/ufmenterpriseum/6251/ufm-subnet-manager-default-properties)
+
+#### SHARP default in UFM (section 14.4 and the troubleshooting scenario)
+
+**The book says:** SHARP aggregation management was left off at installation.
+
+**Correct:** this depends on the release. `sharp_enabled` is false by default in the UFM 6.22 manual, and true by default in the 6.23 and 6.25 manuals. On a recent release, the scenario fits only if somebody turned it off. The check and the fix are unchanged.
+
+Source: [UFM 6.25 SHARP integration](https://networking-docs.nvidia.com/ufmenterpriseum/6251/nvidia-sharp-integration), [UFM 6.22 SHARP integration](https://networking-docs.nvidia.com/ufmenterpriseum/6221/appendix-nvidia-sharp-integration)
+
 ### Chapter 15: Monitoring with UFM
 
 #### Do not multiply UFM telemetry by four (section 15.3, lab 15)

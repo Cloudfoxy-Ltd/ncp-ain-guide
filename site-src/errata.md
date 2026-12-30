@@ -324,6 +324,24 @@ The chapter mostly describes a stand-alone OpenSM. With UFM, two things differ:
 
 Source: [UFM partitioning](https://networking-docs.nvidia.com/ufmenterpriseum/6251/partitioning)
 
+#### A syntax error can remove every partition (section 13.3, warning)
+
+**The book says:** OpenSM discards lines with an invalid format, so a typo can silently drop a partition or its members.
+
+**Correct:** the effect is wider. In the open-source OpenSM, a syntax error makes it reject the whole file and start again with its default settings, where every port is a full member of the default partition. Tenants can then reach each other. OpenSM writes an error to its log, so check the log after every change, as the book advises.
+
+This comes from reading the open-source code, not from a live test. NVIDIA does not publish the code of the version inside UFM.
+
+Source: [OpenSM source code](https://github.com/linux-rdma/opensm/blob/master/opensm/osm_prtn.c)
+
+#### Default membership in UFM (troubleshooting scenario)
+
+**The book says:** UFM shows the new storage ports as limited, “the default when no membership is given”.
+
+**Correct:** limited is the default in `partitions.conf`. In the UFM REST API, the default membership is full. The scenario fits ports that were added through the partitions file with no membership type. The cause and the fix are right. State the membership every time, whichever method you use.
+
+Source: [UFM REST API, PKey GUIDs](https://networking-docs.nvidia.com/ufmenterpriserestapi/6251/pkey-guids-rest-api)
+
 ### Chapter 14: InfiniBand QoS and SHARP
 
 #### QoS default in UFM (section 14.1, question C2)

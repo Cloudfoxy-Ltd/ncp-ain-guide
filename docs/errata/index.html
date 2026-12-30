@@ -1595,6 +1595,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-syntax-error-can-remove-every-partition-section-133-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A syntax error can remove every partition (section 13.3, warning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-membership-in-ufm-troubleshooting-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default membership in UFM (troubleshooting scenario)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2684,6 +2706,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-syntax-error-can-remove-every-partition-section-133-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A syntax error can remove every partition (section 13.3, warning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-membership-in-ufm-troubleshooting-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default membership in UFM (troubleshooting scenario)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3328,6 +3372,15 @@
 <p><strong>Do not edit <code>partitions.conf</code> by hand.</strong> UFM generates it. Put your own entries in <code>/opt/ufm/files/conf/partitions.conf.user_ext</code>.</p>
 <p><strong>All host ports start as full members of the default partition.</strong> Tenants can reach each other through it until you change that.</p>
 <p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/partitioning">UFM partitioning</a></p>
+<h4 id="a-syntax-error-can-remove-every-partition-section-133-warning">A syntax error can remove every partition (section 13.3, warning)<a class="headerlink" href="#a-syntax-error-can-remove-every-partition-section-133-warning" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> OpenSM discards lines with an invalid format, so a typo can silently drop a partition or its members.</p>
+<p><strong>Correct:</strong> the effect is wider. In the open-source OpenSM, a syntax error makes it reject the whole file and start again with its default settings, where every port is a full member of the default partition. Tenants can then reach each other. OpenSM writes an error to its log, so check the log after every change, as the book advises.</p>
+<p>This comes from reading the open-source code, not from a live test. NVIDIA does not publish the code of the version inside UFM.</p>
+<p>Source: <a href="https://github.com/linux-rdma/opensm/blob/master/opensm/osm_prtn.c">OpenSM source code</a></p>
+<h4 id="default-membership-in-ufm-troubleshooting-scenario">Default membership in UFM (troubleshooting scenario)<a class="headerlink" href="#default-membership-in-ufm-troubleshooting-scenario" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> UFM shows the new storage ports as limited, “the default when no membership is given”.</p>
+<p><strong>Correct:</strong> limited is the default in <code>partitions.conf</code>. In the UFM REST API, the default membership is full. The scenario fits ports that were added through the partitions file with no membership type. The cause and the fix are right. State the membership every time, whichever method you use.</p>
+<p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriserestapi/6251/pkey-guids-rest-api">UFM REST API, PKey GUIDs</a></p>
 <h3 id="chapter-14-infiniband-qos-and-sharp">Chapter 14: InfiniBand QoS and SHARP<a class="headerlink" href="#chapter-14-infiniband-qos-and-sharp" title="Permanent link">&para;</a></h3>
 <h4 id="qos-default-in-ufm-section-141-question-c2">QoS default in UFM (section 14.1, question C2)<a class="headerlink" href="#qos-default-in-ufm-section-141-question-c2" title="Permanent link">&para;</a></h4>
 <p><strong>The book says:</strong> QoS is off unless you enable it.</p>

@@ -386,6 +386,14 @@ Source: [UFM 6.25 SHARP integration](https://networking-docs.nvidia.com/ufmenter
 
 Source: [UFM telemetry fields](https://networking-docs.nvidia.com/ufmenterpriseum/6251/low-frequency-secondary-telemetry-fields)
 
+#### Symbol errors are the uncorrected ones (section 15.4 table, FAQ 8, question B34)
+
+**The book says:** symbol errors are physical-layer errors that were corrected.
+
+**Correct:** UFM documents its symbol error counter, `SymbolErrorCounterExtended`, as errors that the physical-layer correction mechanisms did not correct. Errors that FEC did fix show up in the raw bit error rate instead. So treat a rising symbol error count as a reason to look at the link. The advice to alert on the rate, not on single errors, still stands, and the answer to B34 is unchanged.
+
+Source: [UFM telemetry fields](https://networking-docs.nvidia.com/ufmenterpriseum/6251/high-frequency-primary-telemetry-fields), [ibdiagnet, bit error rate](https://networking-docs.nvidia.com/ibdiagnetutilityum/2.26.0/bit-error-rate-ber)
+
 ### Chapter 16: Kubernetes networking
 
 #### Writing the PKey for ib-kubernetes (section 16.3, question B28)

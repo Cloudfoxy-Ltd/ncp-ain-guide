@@ -1706,6 +1706,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#symbol-errors-are-the-uncorrected-ones-section-154-table-faq-8-question-b34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symbol errors are the uncorrected ones (section 15.4 table, FAQ 8, question B34)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2839,6 +2850,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#symbol-errors-are-the-uncorrected-ones-section-154-table-faq-8-question-b34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symbol errors are the uncorrected ones (section 15.4 table, FAQ 8, question B34)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3447,6 +3469,10 @@
 <p><strong>The book says:</strong> use the “times four” formula for raw counters and for the UFM telemetry file.</p>
 <p><strong>Correct:</strong> the raw <code>PortXmitData</code> counter is in 4-byte words, so multiply it by four. UFM documents its own field, <code>PortXmitDataExtended</code>, in bytes, so do not multiply that one.</p>
 <p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/low-frequency-secondary-telemetry-fields">UFM telemetry fields</a></p>
+<h4 id="symbol-errors-are-the-uncorrected-ones-section-154-table-faq-8-question-b34">Symbol errors are the uncorrected ones (section 15.4 table, FAQ 8, question B34)<a class="headerlink" href="#symbol-errors-are-the-uncorrected-ones-section-154-table-faq-8-question-b34" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> symbol errors are physical-layer errors that were corrected.</p>
+<p><strong>Correct:</strong> UFM documents its symbol error counter, <code>SymbolErrorCounterExtended</code>, as errors that the physical-layer correction mechanisms did not correct. Errors that FEC did fix show up in the raw bit error rate instead. So treat a rising symbol error count as a reason to look at the link. The advice to alert on the rate, not on single errors, still stands, and the answer to B34 is unchanged.</p>
+<p>Source: <a href="https://networking-docs.nvidia.com/ufmenterpriseum/6251/high-frequency-primary-telemetry-fields">UFM telemetry fields</a>, <a href="https://networking-docs.nvidia.com/ibdiagnetutilityum/2.26.0/bit-error-rate-ber">ibdiagnet, bit error rate</a></p>
 <h3 id="chapter-16-kubernetes-networking">Chapter 16: Kubernetes networking<a class="headerlink" href="#chapter-16-kubernetes-networking" title="Permanent link">&para;</a></h3>
 <h4 id="writing-the-pkey-for-ib-kubernetes-section-163-question-b28">Writing the PKey for ib-kubernetes (section 16.3, question B28)<a class="headerlink" href="#writing-the-pkey-for-ib-kubernetes-section-163-question-b28" title="Permanent link">&para;</a></h4>
 <p><strong>The book says:</strong> ask UFM to add the pod to PKey 0x8001.</p>

@@ -416,6 +416,14 @@ Source: [ib-kubernetes source code](https://github.com/Mellanox/ib-kubernetes/bl
 
 Source: [mlxlink](https://networking-docs.nvidia.com/mftswum/4.37.0/mlxlink-utility), [cable diagnostics](https://networking-docs.nvidia.com/ibdiagnetutilityum/2.27.0/cable-diagnostic), [topology comparison](https://networking-docs.nvidia.com/ibdiagnetutilityum/2.27.0/topology-comparison)
 
+### Chapter 18: Spectrum-X troubleshooting
+
+#### The storage gateway's aggregate route (troubleshooting scenario, step 4)
+
+**The book says:** the new gateway advertises about 60,000 host routes instead of its /20 aggregate.
+
+**Correct:** read /20 as /16. A /20 holds only 4,096 addresses, so it can't cover 60,000 host routes. A /16 holds 65,536. The cause and the fix are unchanged: the gateway should advertise its aggregate, and an import filter should reject the /32 routes.
+
 ### Chapter 19: Performance testing
 
 #### -T is not short for --tclass (section 19.3)

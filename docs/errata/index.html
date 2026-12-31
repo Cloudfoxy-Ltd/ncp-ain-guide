@@ -1779,6 +1779,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chapter-18-spectrum-x-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 18: Spectrum-X troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 18: Spectrum-X troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-storage-gateways-aggregate-route-troubleshooting-scenario-step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The storage gateway's aggregate route (troubleshooting scenario, step 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chapter-19-performance-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2923,6 +2951,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#chapter-18-spectrum-x-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 18: Spectrum-X troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 18: Spectrum-X troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-storage-gateways-aggregate-route-troubleshooting-scenario-step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The storage gateway's aggregate route (troubleshooting scenario, step 4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#chapter-19-performance-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3507,6 +3563,10 @@
 </tbody>
 </table>
 <p>Source: <a href="https://networking-docs.nvidia.com/mftswum/4.37.0/mlxlink-utility">mlxlink</a>, <a href="https://networking-docs.nvidia.com/ibdiagnetutilityum/2.27.0/cable-diagnostic">cable diagnostics</a>, <a href="https://networking-docs.nvidia.com/ibdiagnetutilityum/2.27.0/topology-comparison">topology comparison</a></p>
+<h3 id="chapter-18-spectrum-x-troubleshooting">Chapter 18: Spectrum-X troubleshooting<a class="headerlink" href="#chapter-18-spectrum-x-troubleshooting" title="Permanent link">&para;</a></h3>
+<h4 id="the-storage-gateways-aggregate-route-troubleshooting-scenario-step-4">The storage gateway's aggregate route (troubleshooting scenario, step 4)<a class="headerlink" href="#the-storage-gateways-aggregate-route-troubleshooting-scenario-step-4" title="Permanent link">&para;</a></h4>
+<p><strong>The book says:</strong> the new gateway advertises about 60,000 host routes instead of its /20 aggregate.</p>
+<p><strong>Correct:</strong> read /20 as /16. A /20 holds only 4,096 addresses, so it can't cover 60,000 host routes. A /16 holds 65,536. The cause and the fix are unchanged: the gateway should advertise its aggregate, and an import filter should reject the /32 routes.</p>
 <h3 id="chapter-19-performance-testing">Chapter 19: Performance testing<a class="headerlink" href="#chapter-19-performance-testing" title="Permanent link">&para;</a></h3>
 <h4 id="-t-is-not-short-for-tclass-section-193">-T is not short for --tclass (section 19.3)<a class="headerlink" href="#-t-is-not-short-for-tclass-section-193" title="Permanent link">&para;</a></h4>
 <p><strong>The book says:</strong> <code>-T 106</code> and <code>--tclass=106</code> are the same option.</p>
